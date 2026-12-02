@@ -70,7 +70,7 @@ class RobotControllerNode(Node):
             executed_action = "PALLETIZE_OK"
             self.accepted_count += 1
             self.get_logger().info(
-                f"✅ [ROBOT -> PALÉ] Pieza {piece_id} de {source_node} válida "
+                f"[ROBOT -> PALÉ] Pieza {piece_id} de {source_node} válida "
                 f"({defect_mm:.2f}mm <= {max_tolerance:.2f}mm) | Vel={arm_speed}% | "
                 f"Total OK={self.accepted_count}, NOK={self.rejected_count}"
             )
@@ -78,7 +78,7 @@ class RobotControllerNode(Node):
             executed_action = "DIVERT_TO_REJECT"
             self.rejected_count += 1
             self.get_logger().info(
-                f"❌ [ROBOT -> RECHAZO] Pieza {piece_id} DEFECTUOSA ({defect_mm:.2f}mm) "
+                f"[ROBOT -> RECHAZO] Pieza {piece_id} DEFECTUOSA ({defect_mm:.2f}mm) "
                 f"desviada a contenedor de descarte | "
                 f"Total OK={self.accepted_count}, NOK={self.rejected_count}"
             )
